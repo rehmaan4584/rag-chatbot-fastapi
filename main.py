@@ -1,3 +1,6 @@
+import utils.net
+import utils.clients
+import utils.http_session
 import os
 from dotenv import load_dotenv
 from fastapi import FastAPI
@@ -8,12 +11,14 @@ from tools import get_time, get_weather
 from rag_service import RagService
 from chat_service import ChatService
 
+import utils.transport
+import utils.session
 load_dotenv()
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 rag_service = RagService(client)
 rag_service.setup_rag()   
 def search_policy(question: str) -> str:
-    """Searches the company's leave and work-from-home policy documents and returns the most relevant passage for the question."""
+    """Searches the student record files and returns the most relevant records for the question."""
     return rag_service.retrieve(question)
 tools = [get_time, get_weather, search_policy]
 chat_service = ChatService(client, tools)

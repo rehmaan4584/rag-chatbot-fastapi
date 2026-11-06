@@ -1,4 +1,7 @@
 venv/
+.venv/
 __pycache__/
-.vscode/
-.env
+data/
+chroma_db/
+config.bat
+node_modules
